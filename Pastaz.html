@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulaire de Présence au Culte</title>
+<style>
+body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f4f1ff, #fff);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: white;
+    border: 2px solid #e3d9ff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.07);
+    max-width: 650px;
+    width: 95%;
+    text-align: center;
+}
+
+h1 {
+    color: #4a2b87;
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+h1::before {
+    content: "✝";
+    font-size: 22px;
+    color: #4a2b87;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: 600;
+    color: #4a2b87;
+}
+
+select, input, button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1.5px solid #c7b8ea;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #faf8ff;
+}
+
+.checkbox-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.checkbox-group label {
+    font-weight: normal;
+    color: #333;
+}
+
+.checkbox-group input {
+    width: auto;
+    margin-right: 5px;
+}
+
+button {
+    background-color: #4a2b87;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #37206b;
+}
+
+.info {
+    background: #f4efff;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #4a2b87;
+}
+
+#verset {
+    margin-top: 15px;
+    font-style: italic;
+    color: #4a2b87;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Formulaire de Présence au Culte</h1>
+    <form id="presenceForm">
+        <label for="nameSelect">Sélectionnez votre nom :</label>
+        <select id="nameSelect" required>
+            <option value="">Choisissez un nom</option>
+        </select>
+        
+        <div class="info" id="userInfo" style="display: none;">
+            <p><strong>Numéro :</strong> <span id="phone"></span></p>
+        </div>
+
+        <div class="checkbox-group">
+            <label><input type="radio" name="presence" value="Présent" required> Présent</label>
+            <label><input type="radio" name="presence" value="Absent" required> Absent</label>
+        </div>
+
+        <label for="culteSelect">Sélectionnez le culte :</label>
+        <select id="culteSelect" required>
+            <option value="">Choisissez le culte</option>
+            <option value="1er culte">1er culte</option>
+            <option value="2ème culte">2ème culte</option>
+            <option value="Autre">Autre</option>
+        </select>
+        
+        <button type="submit">Soumettre</button>
+        <p id="verset"></p>
+    </form>
+</div>
+
+<script>
+// Liste des noms et numéros
+const users = {
+"Atse Gaël": "0707204161",
+"OULOUA née Djédjé Ozoua Grâce Rebecca": "0709527839",
+"OULOUA Meschac Konan Kpandji": "0140236503",
+"Gouba epse Moro Nathalie": "0749572412",
+"Oulai Désirée Océane": "0757270964",
+"Lago épouse Tibé Fatou Esther": "0101787379",
+"Gbèkè Carine N’guessan": "0546092697",
+"Atsin Rita Séraphine": "0708652369",
+"Sam Etiasse Ernest Marc-Antoine": "0749001402",
+"Adinkra Esther": "0170733627",
+"Ablan Marie": "0142760655",
+"Adinkra Mercy": "0701599247",
+"Guéï epse Dimina Inès Diane": "0707337922",
+"Nemlin epse Kouadio Guy-Odile": "0709964297 / 0556059591",
+"Kouadio Ossieny Jérémie": "0707393183 / 0554033929",
+"Ladji N’draman Prince": "0758429789",
+"Yamke epse Sam Béatrice": "0707690180",
+"Sam Jean Marc Harold": "0749110102",
+"Babo epse Oupoh Rosine": "0708850570",
+"Keipo Hongninika Nadège epse N’Guessan": "0757572676",
+"Kouamé N’guessan Toussaint": "0707812054",
+"Moro Yves-Kevin": "0501198720",
+"Oulaï Poya Ange Valery": "0506846336",
+"Koffi Kouamé Michaël": "0757861251",
+"Okie Adèle Edwige epse Konate": "0709796117",
+"Silué Ouafi Grace": "0708976612",
+"Kokpa Romaric Anderson": "0141790726",
+"Lalie epse N’drin Yaba Claultilde Elisabeth": "0747433593",
+"Louh epse Kokpa Yolet Marie-Florence": "0150135857",
+"Kokpa Shama Emmanuel": "0150135857",
+"Okaingni Sandrine": "0777981499",
+"Boti Serge Axel": "0748418346",
+"Koffi Adjoua Armelle Roselyne": "0709792240",
+"Otchoumou Ebla Audrey Jemima": "0779032612",
+"Chabi Adèle": "0707797094",
+"Chabi Nohemie": "0707797094",
+"Chabi Jérémie": "0707797094",
+"Inago Paule Eunice": "0566945141",
+"Gomé Néhémie": "0757277119",
+"Kovho Louange Grâce Emmanuelle": "0584100631",
+"Esperance Kedi": "0797263372",
+"Sam Etiasse Stella Sandra": "0103080733",
+"Yabro épouse Bouadi Annick": "0708227963",
+"Bouadi David Christ Yvhann": "0708227963",
+"Zongo Eric": "0554959088",
+"N’drin Aurelien Fulgence": "0708315636",
+"Appia Kouassi Franck Olivier": "0747718331",
+"Kouamé Annabelle": "0708824502",
+"Amani Millare": "0778024426",
+"GG GG": "0970088",
+"Ouloua Famien": "0585164563",
+"Oupoh Koutchi Noël": "0544577269",
+"Kouamé Ruth Esther Faveur": "0788571902",
+"Yolou Kraba Roxane Emmanuela": "0702895133",
+"Kodjo Amla Sabine": "0101353351 / 0757573603",
+"Assamoi AChrist": "0717498990",
+"Etile Divik3": "0747483839",
+"Kouamé Emmanuella": "0708824502",
+"Kedi Eli Samuel Emmanuel": "0172958367",
+"Yae Oria": "0769470076",
+"Yae Marc Elisée": "0501215447",
+"Kouadio Rehoboth Jean Samuel": "0798441010",
+"Kopka Schama": "0150135857",
+"Guigui Marie Prunelle": "NA",
+"Ahouassa Marie-Keren": "0748582492",
+"Louloua Keren Priscille Paul": "NA",
+"Lasme Naomie": "0747033933",
+"Oka Faveur": "0101409727",
+"Coulibaly Abdel Fallick": "0759563499",
+"Irie Bi Christ": "0139405254",
+"Oulaï Othniel": "0508063057",
+"Gnepé Grâce Thirtsa": "0706340950",
+"Kouamé Adassa": "0707450441",
+"Oka Gloire Hadassa Marielle": "NA",
+"Ezan Tabitha": "0707233508",
+"Diallo Noah": "NA",
+"Gouba épouse Moro Nathalie Aurélie": "0749572412",
+"Moro Betsaleel": "0749572412",
+"Moro Yaziyz": "0749572412",
+"Tahou Alain Bruce": "0101155765",
+"N’dri Harmonie Ange Amani": "0718229244",
+"Kakou Laure": "0747511175",
+"Gbakouu epse Kouleon Linne Elodie": "0703414059",
+"Troupah Marie France": "0748582492",
+"Irié Bi Louis Alexandre": "0140395254",
+"Diomandé Nadia": "0702788553",
+"Pharis-Coky épouse Koffi Gabrielle": "0708071262",
+"Ligue Ligué Arthur": "0507538472",
+"Nguessan Tite": "0759972056",
+"Oulaï Ange Valery": "0506846336",
+"N’goh Amichia Rufine Deborah": "0779923620",
+"Chabi Adèle Konan": "0707797094",
+"Basse epse Gnagne Cynthia Anne": "0747033933",
+"Tahou Sephora": "0101155765",
+"Bonga Ange Davila": "0715971779",
+"Kouassi Komi Jacob": "0779102353",
+"Bessanh Sarah Ghislaine": "0749503434 / 0704959191",
+"Appia née Djaki Aïcha Yasmine": "0777416008",
+"Tekehi Sahié Chris Élisée Yvan": "0500433943",
+"Kimou Yacine Iris": "0546696363",
+"Okaingni Yominth Jeanne Sandrine": "0777981499",
+"Kouassi Adélaïde": "0594107072",
+"Sea Julie Armelle": "0707534016",
+"Irié Lou Barbara Esther Colombe": "0141962568",
+"Moro Yves Kevin": "0501198720",
+"Ibo Liguet Astrid Raïssa": "0788898668",
+"Dablé Anastasie": "0705792760",
+"Kamenan Yedess Nomel": "0707519899",
+"Bahieto Mireille": "0747273413",
+"Yaokokoré Grace Melissa": "0748504914",
+"Koukougnon Lauris Florielle": "0778433658",
+"Oupoh Koutchi Noel": "0544577269",
+"Lazaho Dubois Yonouhé Destoches": "0758477567",
+"Irie Cédric": "0170995200",
+"Begre Denise": "0102191119",
+"N'dri Ezéchiel": "0797672776",
+"Vah Lou Trah Christelle Larissa": "0777419787",
+"Koffi Amoin Cécile": "0749001680",
+"Ouhama Kano Gnewa Ange-Turbuce": "0703865953"
+};
+
+// Remplir la liste déroulante
+const nameSelect = document.getElementById('nameSelect');
+Object.keys(users).forEach(name => {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    nameSelect.appendChild(option);
+});
+
+// Afficher le numéro quand un nom est sélectionné
+nameSelect.addEventListener('change', function() {
+    const selectedName = this.value;
+    if (selectedName && users[selectedName]) {
+        document.getElementById('phone').textContent = users[selectedName];
+        document.getElementById('userInfo').style.display = 'block';
+    } else {
+        document.getElementById('userInfo').style.display = 'none';
+    }
+});
+
+// Versets bibliques changeant chaque jour
+const versets = [
+    "“L'Éternel est mon berger : je ne manquerai de rien.” — Psaume 23:1",
+    "“Je puis tout par celui qui me fortifie.” — Philippiens 4:13",
+    "“Ne crains rien, car je suis avec toi.” — Esaïe 41:10",
+    "“Louez l'Éternel, car il est bon.” — Psaume 136:1",
+    "“Car je connais les projets que j'ai formés sur vous, dit l'Éternel.” — Jérémie 29:11",
+    "“Approchez-vous de Dieu, et il s'approchera de vous.” — Jacques 4:8"
+];
+const today = new Date();
+document.getElementById('verset').textContent = versets[today.getDate() % versets.length];
+
+// Soumission du formulaire
+document.getElementById('presenceForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = nameSelect.value;
+    const presence = document.querySelector('input[name="presence"]:checked')?.value;
+    const culte = document.getElementById('culteSelect').value;
+
+    if(name && presence && culte){
+        alert(`Enregistré : ${name} — ${presence} — ${culte}`);
+        this.reset();
+        document.getElementById('userInfo').style.display = 'none';
+    } else {
+        alert("Veuillez remplir tous les champs.");
+    }
+});
+</script>
+</body>
+</html>
